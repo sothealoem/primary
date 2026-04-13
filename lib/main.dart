@@ -13,26 +13,25 @@ import 'package:logging/logging.dart';
 import 'package:upgrader/upgrader.dart';
 
 Future<void> main() async {
-  runZonedGuarded<Future<void>>(
-    () async {
-      WidgetsFlutterBinding.ensureInitialized();
-      await _initEnvironment();
-      await dotenv.load(fileName: '.env');
-      print("ENV BASE_URL: ${dotenv.env['BASE_URL']}");
-      await _setAppSystemPreferences();
-      await _initServices();
-      if (kDebugMode) {
-        Logger.root.level = Level.ALL;
-        Logger.root.onRecord.listen(customPrint);
-      } else {
-        Logger.root.level = Level.OFF;
-      }
-      runApp(const MyApp());
-    },
-    (exception, trace) {
-      // ExceptionHandler.handleException(exception);
-    },
-  );
+  runZonedGuarded<Future<void>>(() async {
+    WidgetsFlutterBinding.ensureInitialized();
+
+    await dotenv.load(fileName: '.env');
+    print("ENV BASE_URL: ${dotenv.env['BASE_URL']}");
+
+    await _initEnvironment();
+    await _setAppSystemPreferences();
+    await _initServices();
+
+    if (kDebugMode) {
+      Logger.root.level = Level.ALL;
+      Logger.root.onRecord.listen(customPrint);
+    } else {
+      Logger.root.level = Level.OFF;
+    }
+
+    runApp(const MyApp());
+  }, (exception, trace) {});
 }
 
 class MyApp extends StatelessWidget {
@@ -41,21 +40,22 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'SWIS School',
+      title: 'CIAC School',
       translationsKeys: AppTranslation.translations,
       locale: AppConfig.shared.languageLocale,
       fallbackLocale: const Locale('KM', 'KH'),
       debugShowCheckedModeBanner: false,
       theme: AppStyle.themeData(),
-
-      initialRoute: Routes.root,
-      //dashbord screen
-      //initialRoute: Routes.start,
+      initialRoute: Routes.start,
+      //initialRoute:
+      //  AppConfig.shared.token.isNotEmpty ? Routes.root : Routes.login,
       getPages: Routes.pages,
       builder: (context, child) {
-        final MediaQueryData mediaQueryData = MediaQuery.of(context);
-        final TextScaler constrainedTextScaleFactor = mediaQueryData.textScaler
-            .clamp(minScaleFactor: 1.1, maxScaleFactor: 1.125);
+        final mediaQueryData = MediaQuery.of(context);
+        final constrainedTextScaleFactor = mediaQueryData.textScaler.clamp(
+          minScaleFactor: 1.1,
+          maxScaleFactor: 1.125,
+        );
 
         return UpgradeAlert(
           barrierDismissible: false,

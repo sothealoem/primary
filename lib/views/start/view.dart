@@ -18,8 +18,10 @@ class StartView extends GetView<StartController> {
       child: Scaffold(
         extendBody: true,
         appBar: CustomAppBar(
+          profile: 'assets/images/teacher.jpg',
           // title: controller.getTitle(),
-          title: '',
+          title: 'Welcome name',
+          subTitle: 'here is your dashboard.',
           imagePath: 'assets/images/sliver_banner1.png', // your header image
         ),
         //appBar: appBarWidget(),
@@ -27,27 +29,32 @@ class StartView extends GetView<StartController> {
         body: Center(child: Obx(() => controller.selectedScreen.value)),
         floatingActionButtonLocation:
             FloatingActionButtonLocation.miniCenterDocked,
-        floatingActionButton: UserRepository.shared.isDriver
-            ? FloatingActionButton(
-                backgroundColor: AppColor.white,
-                shape: const CircleBorder(),
-                onPressed: () async => DialogManager.showCustom(
-                  ChooseOptionsDialog(
-                    firstBtnOnPressed: () => controller.changeMenu(2),
-                    secondBtnOnPressed: () =>
-                        DialogManager.showCustom(EnterProductCodeDialog()),
-                  ),
-                ),
-                child: Obx(() {
-                  return Icon(
-                    Icons.qr_code_scanner_rounded,
-                    color: controller.selectedIndex.value == 2
-                        ? AppColor.red
-                        : AppColor.black,
-                  );
-                }),
-              )
-            : null,
+        floatingActionButton:
+            UserRepository.shared.isDriver
+                ? FloatingActionButton(
+                  backgroundColor: AppColor.white,
+                  shape: const CircleBorder(),
+                  onPressed:
+                      () async => DialogManager.showCustom(
+                        ChooseOptionsDialog(
+                          firstBtnOnPressed: () => controller.changeMenu(2),
+                          secondBtnOnPressed:
+                              () => DialogManager.showCustom(
+                                EnterProductCodeDialog(),
+                              ),
+                        ),
+                      ),
+                  child: Obx(() {
+                    return Icon(
+                      Icons.qr_code_scanner_rounded,
+                      color:
+                          controller.selectedIndex.value == 2
+                              ? AppColor.red
+                              : AppColor.black,
+                    );
+                  }),
+                )
+                : null,
 
         bottomNavigationBar: Obx(
           () => Container(
@@ -81,9 +88,10 @@ class StartView extends GetView<StartController> {
                 ),
                 TabItem(
                   icon: Icons.qr_code_scanner_sharp,
-                  title: UserRepository.shared.isDriver
-                      ? LocaleKeys.scanner.tr
-                      : LocaleKeys.tracking.tr,
+                  title:
+                      UserRepository.shared.isDriver
+                          ? LocaleKeys.scanner.tr
+                          : LocaleKeys.tracking.tr,
                   fontFamily: 'Battambang',
                 ),
                 TabItem(
@@ -101,27 +109,6 @@ class StartView extends GetView<StartController> {
             ),
           ),
         ),
-
-        // bottomNavigationBar: BottomAppBar(
-        //   elevation: 0,
-        //   surfaceTintColor: AppColor.red,
-        //   height: 70,
-        //   color: AppColor.white,
-        //   padding: 4.padHorizontal,
-        //   shape: const CircularNotchedRectangle(),
-        //   child: Expanded(
-        //     child: Obx(
-        //       () => Row(
-        //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        //         // children: [...controller.getItems().map((e) => e)],
-        //         children:
-        //             controller.getItems().map((e) {
-        //               return Expanded(child: e);
-        //             }).toList(),
-        //       ),
-        //     ),
-        //   ),
-        // ),
       ),
     );
   }

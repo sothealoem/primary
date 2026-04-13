@@ -30,11 +30,14 @@ class LoginController extends GetxController {
   Future<void> login() async {
     if (!formKey.currentState!.validate()) return;
 
+    if (isLoading.value) return; // ✅ prevent double tap
+
     final String username = emailCtl.text.trim();
     final String password = passCtl.text.trim();
 
     try {
       isLoading.value = true;
+
       final res = await Get.find<ApiService>().post(EndPoints.login, {
         "username": username,
         "password": password,
@@ -42,16 +45,27 @@ class LoginController extends GetxController {
 
       final response = res.data;
 
+      print("LOGIN RESPONSE: $response"); // ✅ debug
+
+      if (response == null) {
+        DialogManager.showDialog(
+          title: "Error",
+          subTitle: "No response from server",
+        );
+        return;
+      }
+
       /// ✅ check success
       if (response['success'] != true) {
         DialogManager.showDialog(
           title: "Login Failed",
-          subTitle: response['message'] ?? "Unknown error",
+          subTitle: response['message'] ?? "Invalid credentials",
         );
         return;
       }
 
       final data = response['data'];
+
       if (data == null) {
         DialogManager.showDialog(
           title: "Error",
@@ -60,9 +74,9 @@ class LoginController extends GetxController {
         return;
       }
 
-      /// ✅ extract values
-      final String token = data['token'] ?? '';
-      final String role = (data['role'] ?? '').toLowerCase();
+      /// ✅ extract values safely
+      final String token = data['token']?.toString() ?? '';
+      final String role = (data['role'] ?? '').toString().toLowerCase();
 
       if (token.isEmpty) {
         DialogManager.showDialog(
@@ -73,7 +87,7 @@ class LoginController extends GetxController {
       }
 
       /// ✅ role check
-      List<String> allowedRoles = ['admin', 'teacher', 'parent'];
+      const allowedRoles = ['admin', 'teacher', 'parent'];
 
       if (!allowedRoles.contains(role)) {
         DialogManager.showDialog(
@@ -93,10 +107,23 @@ class LoginController extends GetxController {
       /// ✅ navigate
       Get.offAllNamed(Routes.start);
     } catch (e) {
-      if (isClosed) return;
+      print("LOGIN ERROR: $e"); // ✅ debug
+
+      DialogManager.showDialog(
+        title: "Error",
+        subTitle: "Something went wrong. Please try again.",
+      );
+
       ExceptionHandler.handleException(e);
     } finally {
       isLoading.value = false;
     }
+  }
+
+  //logut()
+  Future<void> logout() async {
+    await SharedPreferencesManager.clear();
+    AppConfig.shared.token = '';
+    Get.offAllNamed(Routes.login);
   }
 }
