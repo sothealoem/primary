@@ -16,22 +16,17 @@ Future<void> main() async {
   runZonedGuarded<Future<void>>(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
-
-      await _setAppSystemPreferences();
-
       await _initEnvironment();
-
-      await _initServices();
-
       await dotenv.load(fileName: '.env');
-
+      print("ENV BASE_URL: ${dotenv.env['BASE_URL']}");
+      await _setAppSystemPreferences();
+      await _initServices();
       if (kDebugMode) {
         Logger.root.level = Level.ALL;
         Logger.root.onRecord.listen(customPrint);
       } else {
         Logger.root.level = Level.OFF;
       }
-
       runApp(const MyApp());
     },
     (exception, trace) {

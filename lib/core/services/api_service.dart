@@ -97,14 +97,16 @@ class ApiService extends GetxService {
     if (cusHeaders != null) {
       client.options.headers.addEntries(cusHeaders.entries);
     }
+    print("BASE URL (ApiService): $baseUrl");
 
     return client.post(
       path,
-      data: formData is d.FormData
-          ? formData
-          : encode
-          ? jsonEncode(formData)
-          : formData,
+      data:
+          formData is d.FormData
+              ? formData
+              : encode
+              ? jsonEncode(formData)
+              : formData,
     );
   }
 

@@ -118,14 +118,16 @@ class LoginView extends GetView<LoginController> {
                                   () => CustomTextField(
                                     controller: controller.emailCtl,
                                     hintText: "Email",
-                                    errorText: controller
-                                        .emailError
-                                        .value, // This shows the error below the field
-                                    onChanged: (val) =>
-                                        controller.emailError.value =
-                                            null, // Clear error when typing
-                                    validator: (text) =>
-                                        FormValidator.email(text),
+                                    errorText:
+                                        controller
+                                            .emailError
+                                            .value, // This shows the error below the field
+                                    onChanged:
+                                        (val) =>
+                                            controller.emailError.value =
+                                                null, // Clear error when typing
+                                    validator:
+                                        (text) => FormValidator.email(text),
                                   ),
                                 ),
 
@@ -136,15 +138,18 @@ class LoginView extends GetView<LoginController> {
                                   () => CustomTextField(
                                     controller: controller.passCtl,
                                     hintText: "Password",
-                                    errorText: controller
-                                        .passwordError
-                                        .value, // This shows the error below the field
-                                    onChanged: (val) =>
-                                        controller.passwordError.value = null,
+                                    errorText:
+                                        controller
+                                            .passwordError
+                                            .value, // This shows the error below the field
+                                    onChanged:
+                                        (val) =>
+                                            controller.passwordError.value =
+                                                null,
                                     obscureText: controller.isPassVisible.value,
                                     // ... suffixIcon logic ...
-                                    validator: (text) =>
-                                        FormValidator.empty(text),
+                                    validator:
+                                        (text) => FormValidator.empty(text),
                                   ),
                                 ),
                                 //Inside your build method, replacing the form fields:
@@ -156,6 +161,7 @@ class LoginView extends GetView<LoginController> {
                                   text: LocaleKeys.login.tr,
                                   onPressed: () => controller.login(),
                                 ),
+
                                 UIConstants.spacing.height,
                                 // Toggle between login with email/phone number
                                 //tes inkWell
@@ -191,8 +197,10 @@ class LoginView extends GetView<LoginController> {
                                           decoration: TextDecoration.underline,
                                         ),
                                       ),
-                                      onTap: () =>
-                                          Get.toNamed(Routes.changePassword),
+                                      onTap:
+                                          () => Get.toNamed(
+                                            Routes.changePassword,
+                                          ),
                                     ),
                                   ],
                                 ),
@@ -203,8 +211,8 @@ class LoginView extends GetView<LoginController> {
                                     PrimaryButton(
                                       text: LocaleKeys.login.tr,
                                       // onPressed: loginTab,
-                                      onPressed: () =>
-                                          Get.toNamed(Routes.dashbord),
+                                      onPressed:
+                                          () => Get.toNamed(Routes.dashbord),
                                     ),
 
                                     SizedBox(height: 4.0),
@@ -222,8 +230,8 @@ class LoginView extends GetView<LoginController> {
                                       ),
                                       SizedBox(width: 10),
                                       InkWell(
-                                        onTap: () =>
-                                            Get.toNamed(Routes.register),
+                                        onTap:
+                                            () => Get.toNamed(Routes.register),
 
                                         child: Text(
                                           "Sign Up",

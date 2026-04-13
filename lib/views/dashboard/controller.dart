@@ -17,6 +17,7 @@ class DashboardController extends GetxController {
   final RxList<BookingModel> bookings = <BookingModel>[].obs;
   bool isFirst = true;
   final PageController pageController = PageController();
+
   void togglePage() {
     isFirst = !isFirst;
     pageController.animateToPage(
@@ -30,11 +31,12 @@ class DashboardController extends GetxController {
   DatePicker getDatePicker() {
     final DatePicker startPicker = DatePicker(
       controller: dateCtl,
-      initialDate: dateCtl.text.isEmpty
-          ? DateTime.parse(
-              '${DateFormat("yyyy-MM-dd").format(DateTime.now())} 00:00:00',
-            )
-          : DateTime.parse(dateCtl.text),
+      initialDate:
+          dateCtl.text.isEmpty
+              ? DateTime.parse(
+                '${DateFormat("yyyy-MM-dd").format(DateTime.now())} 00:00:00',
+              )
+              : DateTime.parse(dateCtl.text),
       minDate: DateTime(DateTime.now().year - 200),
       maxDate: DateTime(DateTime.now().year + 200),
       minYear: DateTime.now().year - 200,

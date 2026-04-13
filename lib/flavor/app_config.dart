@@ -13,12 +13,12 @@ class AppConfig {
   static final _instance = AppConfig._();
   static AppConfig get shared => _instance;
 
-  String get baseUrl => dotenv.env[EnvKey.baseUrl.value] ?? '';
+  //String get baseUrl => dotenv.env[EnvKey.baseUrl.value] ?? '';
+  String get baseUrl => dotenv.env['BASE_URL'] ?? '';
 
   String _token = '';
   String get token => 'Bearer $_token';
   set token(String value) => _token = value;
-
   bool isDeliveryTapOpened = false;
 
   Future<void> _getToken() async {
