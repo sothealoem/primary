@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:baby_shake/core/core.dart';
-import 'package:baby_shake/views/start/widgets/custom_appbar.dart';
 import 'package:baby_shake/views/start/widgets/custom_indicator.dart';
 import 'package:baby_shake/views/start/widgets/customize_app_bar.dart';
 import 'package:baby_shake/views/views.dart';

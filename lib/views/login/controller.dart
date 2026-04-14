@@ -3,6 +3,7 @@ import 'package:baby_shake/core/services/end_points.dart';
 import 'package:baby_shake/core/utils/exception_manager.dart';
 import 'package:baby_shake/flavor/app_config.dart';
 import 'package:baby_shake/routes.dart';
+import 'package:baby_shake/views/dashboard/controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -20,6 +21,7 @@ class LoginController extends GetxController {
 
   var emailError = RxnString();
   var passwordError = RxnString();
+
   @override
   void onClose() {
     emailCtl.dispose();
@@ -30,7 +32,7 @@ class LoginController extends GetxController {
   Future<void> login() async {
     if (!formKey.currentState!.validate()) return;
 
-    if (isLoading.value) return; // ✅ prevent double tap
+    if (isLoading.value) return;
 
     final String username = emailCtl.text.trim();
     final String password = passCtl.text.trim();
@@ -44,8 +46,7 @@ class LoginController extends GetxController {
       }, isShowLoading: true);
 
       final response = res.data;
-
-      print("LOGIN RESPONSE: $response"); // ✅ debug
+      print("LOGIN RESPONSE: $response");
 
       if (response == null) {
         DialogManager.showDialog(
@@ -55,7 +56,7 @@ class LoginController extends GetxController {
         return;
       }
 
-      /// ✅ check success
+      ///  check success
       if (response['success'] != true) {
         DialogManager.showDialog(
           title: "Login Failed",
@@ -74,9 +75,10 @@ class LoginController extends GetxController {
         return;
       }
 
-      /// ✅ extract values safely
+      ///  extract values safely
       final String token = data['token']?.toString() ?? '';
       final String role = (data['role'] ?? '').toString().toLowerCase();
+      final String name = data['name']?.toString() ?? '';
 
       if (token.isEmpty) {
         DialogManager.showDialog(
@@ -86,7 +88,7 @@ class LoginController extends GetxController {
         return;
       }
 
-      /// ✅ role check
+      ///  role check
       const allowedRoles = ['admin', 'teacher', 'parent'];
 
       if (!allowedRoles.contains(role)) {
@@ -97,17 +99,23 @@ class LoginController extends GetxController {
         return;
       }
 
-      /// ✅ save token
+      ///  SET NAME (clean & safe)
+      final dashboardController = Get.find<DashboardController>();
+      dashboardController.userName.value = name;
+      print("CONTROLLER NAME: ${dashboardController.userName.value}");
+
+      ///  save token
       AppConfig.shared.token = token;
 
       await SharedPreferencesManager.setValue('token', token);
       await SharedPreferencesManager.setValue('username', username);
       await SharedPreferencesManager.setValue('password', password);
+      await SharedPreferencesManager.setValue('name', name);
 
-      /// ✅ navigate
+      ///  navigate
       Get.offAllNamed(Routes.start);
     } catch (e) {
-      print("LOGIN ERROR: $e"); // ✅ debug
+      print("LOGIN ERROR: $e");
 
       DialogManager.showDialog(
         title: "Error",
@@ -120,7 +128,7 @@ class LoginController extends GetxController {
     }
   }
 
-  //logut()
+  ///  logout
   Future<void> logout() async {
     await SharedPreferencesManager.clear();
     AppConfig.shared.token = '';

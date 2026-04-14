@@ -32,9 +32,10 @@ class BottomBarWidget extends StatelessWidget {
             4.height,
             Text(
               label,
-              style: isSelected
-                  ? AppTextStyle.smallRedRegular
-                  : AppTextStyle.smallPrimaryRegular,
+              style:
+                  isSelected
+                      ? AppTextStyle.smallRedRegular
+                      : AppTextStyle.smallPrimaryRegular,
             ),
           ],
         ),

@@ -7,9 +7,9 @@ import 'package:baby_shake/views/views.dart';
 
 class StartView extends GetView<StartController> {
   const StartView({super.key});
-
   @override
   Widget build(BuildContext context) {
+    final dashboardController = Get.find<DashboardController>();
     return PopScope(
       canPop: controller.selectedIndex.value == 0 ? true : false,
       onPopInvoked: (didPop) {
@@ -20,7 +20,37 @@ class StartView extends GetView<StartController> {
         appBar: CustomAppBar(
           profile: 'assets/images/teacher.jpg',
           // title: controller.getTitle(),
-          title: 'Welcome name',
+          title: Obx(() {
+            final name = dashboardController.displayName;
+
+            return RichText(
+              text: TextSpan(
+                children: [
+                  const TextSpan(
+                    text: "Welcome, ",
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  TextSpan(
+                    text: dashboardController.displayName,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontStyle: FontStyle.italic,
+                      color: AppColor.yellow,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const TextSpan(
+                    text: " 👋",
+                    style: TextStyle(fontSize: 18, color: Colors.white),
+                  ),
+                ],
+              ),
+            );
+          }),
           subTitle: 'here is your dashboard.',
           imagePath: 'assets/images/sliver_banner1.png', // your header image
         ),
@@ -75,6 +105,7 @@ class StartView extends GetView<StartController> {
                 controller.selectedIndex.value = index;
               },
               shadowColor: const Color.fromARGB(255, 179, 211, 207),
+
               items: [
                 TabItem(
                   icon: Icons.dashboard_outlined,

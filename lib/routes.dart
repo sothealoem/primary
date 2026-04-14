@@ -1,5 +1,8 @@
 import 'package:baby_shake/views/attendance/binding.dart';
 import 'package:baby_shake/views/attendance/view.dart';
+import 'package:baby_shake/views/attendance_record/binding.dart';
+import 'package:baby_shake/views/attendance_record/view.dart';
+import 'package:baby_shake/views/attendance_record/widgets/attendence_record_card.dart';
 import 'package:baby_shake/views/change_password/binding.dart';
 import 'package:baby_shake/views/change_password/view.dart';
 import 'package:baby_shake/views/contact_us/binding.dart';
@@ -57,6 +60,7 @@ class Routes {
   static const String standings = '/standings';
   static const String schedule = '/schedule';
   static const String attendance = '/attendance';
+  static const String attendanceRecord = '/attendanceRecord';
   static const String studentInforation = '/studentInforation';
   static const String studentDocument = '/studentDocument';
   static const String onlineCourses = '/onlineCourses';
@@ -130,6 +134,11 @@ class Routes {
       name: attendance,
       page: () => const AttendanceView(),
       binding: AttendanceBinding(),
+    ),
+    GetPage(
+      name: attendanceRecord,
+      page: () => const AttendanceRecordView(),
+      binding: AttendanceRecordBinding(),
     ),
     GetPage(
       name: studentDocument,

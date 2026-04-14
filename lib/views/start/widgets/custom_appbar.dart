@@ -2,7 +2,7 @@ import 'package:baby_shake/core/configs/app_style.dart';
 import 'package:flutter/material.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final String? title;
+  final Widget? title;
   final String? subTitle;
   final String imagePath;
   final String profile;
@@ -79,14 +79,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      title ?? '',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    title ?? const SizedBox(),
+
                     Text(
                       subTitle ?? '',
                       style: const TextStyle(
