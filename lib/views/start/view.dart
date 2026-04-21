@@ -102,7 +102,8 @@ class StartView extends GetView<StartController> {
               style: TabStyle.reactCircle,
               initialActiveIndex: controller.selectedIndex.value,
               onTap: (index) {
-                controller.selectedIndex.value = index;
+                //controller.selectedIndex.value = index;
+                controller.changeMenuIndex(index);
               },
               shadowColor: const Color.fromARGB(255, 179, 211, 207),
 

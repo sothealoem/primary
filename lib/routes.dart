@@ -1,3 +1,4 @@
+import 'package:baby_shake/views/all_requested_leave/binding.dart';
 import 'package:baby_shake/views/attendance/binding.dart';
 import 'package:baby_shake/views/attendance/view.dart';
 import 'package:baby_shake/views/attendance_record/binding.dart';
@@ -23,6 +24,7 @@ import 'package:baby_shake/views/payment_collection/binding.dart';
 import 'package:baby_shake/views/payment_collection/view.dart';
 import 'package:baby_shake/views/register/binding.dart';
 import 'package:baby_shake/views/register/view.dart';
+import 'package:baby_shake/views/all_requested_leave/all_requested_leave.dart';
 import 'package:baby_shake/views/request_leave/binding.dart';
 import 'package:baby_shake/views/request_leave/view.dart';
 import 'package:baby_shake/views/schedule/binding.dart';
@@ -57,6 +59,7 @@ class Routes {
   static const String bookingDetails = '/booking-details';
   static const String paymentCollection = '/payment_collection';
   static const String requestLeave = '/request_leave';
+  static const String allRequestLeave = '/all_request_leave';
   static const String standings = '/standings';
   static const String schedule = '/schedule';
   static const String attendance = '/attendance';
@@ -119,6 +122,11 @@ class Routes {
       name: requestLeave,
       page: () => const RequestLeaveView(),
       binding: RequestLeaveBinding(),
+    ),
+    GetPage(
+      name: allRequestLeave,
+      page: () => const AllRequestedLeaveView(),
+      binding: AllRequestLeaveBinding(),
     ),
     GetPage(
       name: standings,

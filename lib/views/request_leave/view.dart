@@ -1,3 +1,4 @@
+import 'package:baby_shake/views/request_leave/widgets/student_card1.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:baby_shake/core/constants/ui_constants.dart';
@@ -29,7 +30,7 @@ class RequestLeaveView extends GetView<RequestLeaveController> {
             ),
             UIConstants.spacingSmall.height,
             CustomIndicator(progress: 1 / 4),
-            Expanded(child: Container(child: StudentCardWidget())),
+            Expanded(child: Container(child: StudentCard1Widget())),
           ],
         ),
       ),

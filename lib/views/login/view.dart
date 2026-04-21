@@ -62,60 +62,13 @@ class LoginView extends GetView<LoginController> {
                                 ),
                                 UIConstants.spacing.height,
 
-                                // Obx(() {
-                                //   return CustomTextField(
-                                //     prefixIcon: Icon(
-                                //       Icons.person,
-                                //       color: AppColor.primary,
-                                //     ),
-                                //     controller: controller.usernameCtl,
-                                //     hintText:
-                                //         controller.isLogVaiEmail.value
-                                //             ? LocaleKeys.username.tr
-                                //             : LocaleKeys.phoneNumber.tr,
-                                //     validator: (text) {
-                                //       if (controller.isLogVaiEmail.value) {
-                                //         return FormValidator.email(
-                                //           text,
-                                //         ); // Validate email
-                                //       }
-                                //       return FormValidator.phoneNumber(text);
-                                //     },
-                                //   );
-                                // }),
-
-                                // UIConstants.spacing.height,
-                                // Obx(
-                                //   () => CustomTextField(
-                                //     prefixIcon: Icon(
-                                //       Icons.lock,
-                                //       color: AppColor.primary,
-                                //     ),
-                                //     controller: controller.passCtl,
-                                //     hintText: LocaleKeys.password.tr,
-                                //     suffixIcon: InkWell(
-                                //       onTap:
-                                //           () =>
-                                //               controller.isPassVisible.value =
-                                //                   !controller
-                                //                       .isPassVisible
-                                //                       .value,
-                                //       child: Icon(
-                                //         controller.isPassVisible.value
-                                //             ? Icons.visibility
-                                //             : Icons.visibility_off,
-                                //         color: AppColor.primary,
-                                //       ),
-                                //     ),
-                                //     obscureText: controller.isPassVisible.value,
-                                //     validator:
-                                //         (text) => FormValidator.empty(text),
-                                //   ),
-                                // ),
-
                                 // Email Field
                                 Obx(
                                   () => CustomTextField(
+                                    prefixIcon: Icon(
+                                      Icons.email,
+                                      color: AppColor.primary,
+                                    ),
                                     controller: controller.emailCtl,
                                     hintText: "Email",
                                     errorText:
@@ -136,6 +89,10 @@ class LoginView extends GetView<LoginController> {
                                 // Password Field
                                 Obx(
                                   () => CustomTextField(
+                                    prefixIcon: Icon(
+                                      Icons.lock,
+                                      color: AppColor.primary,
+                                    ),
                                     controller: controller.passCtl,
                                     hintText: "Password",
                                     errorText:
@@ -147,7 +104,20 @@ class LoginView extends GetView<LoginController> {
                                             controller.passwordError.value =
                                                 null,
                                     obscureText: controller.isPassVisible.value,
-                                    // ... suffixIcon logic ...
+                                    suffixIcon: InkWell(
+                                      onTap:
+                                          () =>
+                                              controller.isPassVisible.value =
+                                                  !controller
+                                                      .isPassVisible
+                                                      .value,
+                                      child: Icon(
+                                        controller.isPassVisible.value
+                                            ? Icons.visibility
+                                            : Icons.visibility_off,
+                                        color: AppColor.primary,
+                                      ),
+                                    ),
                                     validator:
                                         (text) => FormValidator.empty(text),
                                   ),
@@ -157,34 +127,6 @@ class LoginView extends GetView<LoginController> {
                                 UIConstants.spacing.height,
 
                                 // Update button to call the controller method
-                                PrimaryButton(
-                                  text: LocaleKeys.login.tr,
-                                  onPressed: () => controller.login(),
-                                ),
-
-                                UIConstants.spacing.height,
-                                // Toggle between login with email/phone number
-                                //tes inkWell
-                                // InkWell(
-                                //   onTap: () {
-                                //     controller.isLogVaiEmail.value =
-                                //         !controller.isLogVaiEmail.value;
-                                //   },
-                                //   child: Container(
-                                //     height: 24,
-                                //     alignment: Alignment.center,
-                                //     child: Obx(
-                                //       () => Text(
-                                //         controller.isLogVaiEmail.value
-                                //             ? LocaleKeys.loginWithPhoneNumber.tr
-                                //             : LocaleKeys
-                                //                 .loginWithUsernameEmail
-                                //                 .tr,
-                                //         style: AppTextStyle.normalPrimaryRegular,
-                                //       ),
-                                //     ),
-                                //   ),
-                                // ),
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   children: [
@@ -205,21 +147,13 @@ class LoginView extends GetView<LoginController> {
                                   ],
                                 ),
                                 UIConstants.spacing.height,
-                                Column(
-                                  children: [
-                                    // Login button
-                                    PrimaryButton(
-                                      text: LocaleKeys.login.tr,
-                                      // onPressed: loginTab,
-                                      onPressed:
-                                          () => Get.toNamed(Routes.dashbord),
-                                    ),
-
-                                    SizedBox(height: 4.0),
-                                    // Register text widget
-                                  ],
+                                PrimaryButton(
+                                  text: LocaleKeys.login.tr,
+                                  onPressed: () => controller.login(),
                                 ),
+
                                 UIConstants.spacing.height,
+
                                 Center(
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,

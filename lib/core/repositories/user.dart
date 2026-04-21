@@ -37,13 +37,8 @@ class UserRepository {
   bool _isDriver = false;
   bool get isDriver => _isDriver;
   void setUserType(String value) {
-    switch (value) {
-      case 'parent':
-        _isDriver = true;
-        break;
-      default:
-        _isDriver = false;
-    }
+    final userType = UserType.fromKey(value);
+    _isDriver = userType == UserType.parent;
   }
 
   bool _isTablet = false;

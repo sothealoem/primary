@@ -323,6 +323,11 @@ class AppTextStyle {
     fontSize: 10,
     fontFamily: 'battambang',
   );
+  static const smallPrimaryBoldBlack = TextStyle(
+    fontWeight: FontWeight.w600,
+    fontSize: 11,
+    fontFamily: 'battambang',
+  );
   static const smallPrimarytextgrey = TextStyle(
     fontWeight: FontWeight.w500,
     fontSize: 10,
@@ -337,6 +342,12 @@ class AppTextStyle {
   );
   static const regularPrimarytextblack = TextStyle(
     fontWeight: FontWeight.w500,
+    fontSize: 12,
+    color: AppColor.black,
+    fontFamily: 'battambang',
+  );
+  static const regularPrimaryBoldblack = TextStyle(
+    fontWeight: FontWeight.w700,
     fontSize: 12,
     color: AppColor.black,
     fontFamily: 'battambang',

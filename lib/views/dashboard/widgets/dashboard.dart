@@ -66,7 +66,7 @@ class _DashboardWidgetState extends State<DashboardWidget> {
         Get.toNamed(Routes.attendance);
         break;
       case 2:
-        Get.toNamed(Routes.requestLeave);
+        Get.toNamed(Routes.allRequestLeave);
 
         break;
       case 3:

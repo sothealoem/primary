@@ -1,38 +1,29 @@
 class RequestLeaveModel {
-  String? dateStart;
-  String? dateEnd;
-  String? leaveType;
-  String? reason;
+  final String? name;
+  final String? grade;
+  final String? dateStart;
+  final String? dateEnd;
+  final String? leaveType;
+  final String? reason;
+  final String? status;
 
   RequestLeaveModel({
+    this.name,
+    this.grade,
     this.dateStart,
     this.dateEnd,
     this.leaveType,
     this.reason,
+    this.status,
   });
 
-  factory RequestLeaveModel.fromJson(Map<String, dynamic> json) {
-    return RequestLeaveModel(
-      dateStart: json['date_start'],
-      dateEnd: json['date_end'],
-      leaveType: json['leave_type'],
-      reason: json['reason'],
-    );
+  // For API Submission
+  Map<String, dynamic> toJson() {
+    return {
+      "date_start": dateStart,
+      "date_end": dateEnd,
+      "leave_type": leaveType,
+      "reason": reason ?? "",
+    };
   }
-
-  // RequestLeave.fromJson(Map<String, dynamic> json) {
-  //   dateStart = json['date_start'];
-  //   dateEnd = json['date_end'];
-  //   leaveType = json['leave_type'];
-  //   reason = json['reason'];
-  // }
-
-  // Map<String, dynamic> toJson() {
-  //   final Map<String, dynamic> data = new Map<String, dynamic>();
-  //   data['date_start'] = this.dateStart;
-  //   data['date_end'] = this.dateEnd;
-  //   data['leave_type'] = this.leaveType;
-  //   data['reason'] = this.reason;
-  //   return data;
-  // }
 }

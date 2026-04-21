@@ -1,6 +1,7 @@
 import 'package:baby_shake/core/libraries/shared_preferences.dart';
 import 'package:baby_shake/core/services/end_points.dart';
 import 'package:baby_shake/core/utils/exception_manager.dart';
+import 'package:baby_shake/core/constants/constants.dart';
 import 'package:baby_shake/flavor/app_config.dart';
 import 'package:baby_shake/routes.dart';
 import 'package:baby_shake/views/dashboard/controller.dart';
@@ -89,7 +90,7 @@ class LoginController extends GetxController {
       }
 
       ///  role check
-      const allowedRoles = ['admin', 'teacher', 'parent'];
+      final allowedRoles = UserType.allowedRoleKeys;
 
       if (!allowedRoles.contains(role)) {
         DialogManager.showDialog(

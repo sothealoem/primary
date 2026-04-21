@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:baby_shake/models/student/model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:baby_shake/core/core.dart';
@@ -15,6 +16,10 @@ class ScanController extends GetxController {
   late StreamSubscription<Object?> subscription;
   final Rx<CameraFacing> cameraFacing = CameraFacing.back.obs;
   final RxBool isTorchOn = false.obs;
+  var isLoading = false.obs;
+  var student = Rxn<Student>();
+  var message = ''.obs;
+  var isSuccess = false.obs;
   @override
   void onInit() async {
     mobileScannerCtl = MobileScannerController();
@@ -53,9 +58,10 @@ class ScanController extends GetxController {
 
   Future<void> switchCamera() async {
     await mobileScannerCtl.switchCamera();
-    cameraFacing.value = cameraFacing.value == CameraFacing.back
-        ? CameraFacing.front
-        : CameraFacing.back;
+    cameraFacing.value =
+        cameraFacing.value == CameraFacing.back
+            ? CameraFacing.front
+            : CameraFacing.back;
   }
 
   Future<void> switchFlash() async {
@@ -78,6 +84,41 @@ class ScanController extends GetxController {
     } catch (e) {
       ExceptionHandler.handleException(
         'Scan complete failed. Please try again.',
+      );
+    }
+  }
+
+  Future<void> scanCard(String uid) async {
+    try {
+      mobileScannerCtl.stop();
+
+      final response = await Get.find<ApiService>().post(
+        "https://demo.school.softcreative.online/api/v1/student/scan-card",
+        {"card_uid": uid},
+        isShowLoading: true,
+      );
+
+      final data = response.data;
+
+      final student = data['student'];
+      final message = data['message'];
+      final success = data['success'];
+
+      DialogManager.showCustom(
+        PrimaryDialog(
+          title: success ? "Success" : "Warning",
+          subTitle: "${student['firstname']} ${student['lastname']}\n$message",
+          onPressed: () => Get.back(),
+        ),
+      ).then((_) {
+        mobileScannerCtl.start();
+      });
+    } catch (e) {
+      ExceptionHandler.handleException(
+        e,
+        onValue: (p0) {
+          mobileScannerCtl.start();
+        },
       );
     }
   }
